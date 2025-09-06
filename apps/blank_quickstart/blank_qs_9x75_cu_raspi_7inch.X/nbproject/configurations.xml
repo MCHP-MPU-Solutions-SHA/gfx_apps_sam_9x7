@@ -305,6 +305,9 @@
             <logicalFolder name="clk" displayName="clk" projectFiles="true">
               <itemPath>../src/config/dsi_wvga_raspi/peripheral/clk/plib_clk.c</itemPath>
             </logicalFolder>
+            <logicalFolder name="dbgu" displayName="dbgu" projectFiles="true">
+              <itemPath>../src/config/dsi_wvga_raspi/peripheral/dbgu/plib_dbgu.c</itemPath>
+            </logicalFolder>
             <logicalFolder name="flexcom" displayName="flexcom" projectFiles="true">
               <logicalFolder name="twi" displayName="twi" projectFiles="true">
                 <logicalFolder name="master" displayName="master" projectFiles="true">
@@ -366,6 +369,7 @@
   </logicalFolder>
   <sourceRootList>
     <Elem>../src/fonts</Elem>
+    <Elem>../src/config/dsi_wvga_raspi/peripheral/dbgu</Elem>
   </sourceRootList>
   <projectmakefile>Makefile</projectmakefile>
   <confs>

@@ -10,6 +10,7 @@
             <make-dep-projects/>
             <sourceRootList>
                 <sourceRootElem>../src/fonts</sourceRootElem>
+                <sourceRootElem>../src/config/dsi_wvga_raspi/peripheral/dbgu</sourceRootElem>
             </sourceRootList>
             <confList>
                 <confElem>

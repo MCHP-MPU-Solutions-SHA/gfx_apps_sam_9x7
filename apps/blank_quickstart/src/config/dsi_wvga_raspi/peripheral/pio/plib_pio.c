@@ -62,10 +62,10 @@ void PIO_Initialize ( void )
     /************************ PIO A Initialization ************************/
     /* PORTA Peripheral Function Selection */
     ((pio_registers_t*)PIO_PORT_A)->PIO_ABCDSR[0]= 0x0U;
-    ((pio_registers_t*)PIO_PORT_A)->PIO_ABCDSR[1]= 0x3000000U;
+    ((pio_registers_t*)PIO_PORT_A)->PIO_ABCDSR[1]= 0xF000000U;
     /* PORTA PIO Disable and Peripheral Enable*/
-    ((pio_registers_t*)PIO_PORT_A)->PIO_PDR = 0x3000000U;
-    ((pio_registers_t*)PIO_PORT_A)->PIO_PER = ~0x3000000U;
+    ((pio_registers_t*)PIO_PORT_A)->PIO_PDR = 0xF000000U;
+    ((pio_registers_t*)PIO_PORT_A)->PIO_PER = ~0xF000000U;
     ((pio_registers_t*)PIO_PORT_A)->PIO_MDDR = 0xFFFFFFFFU;
     /* PORTA Pull Up Enable/Disable as per MHC selection */
     ((pio_registers_t*)PIO_PORT_A)->PIO_PUDR = 0xFFFFFFFFU;

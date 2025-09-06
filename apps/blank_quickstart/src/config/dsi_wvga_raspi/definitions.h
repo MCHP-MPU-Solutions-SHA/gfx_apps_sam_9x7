@@ -48,10 +48,12 @@
 #include <stdint.h>
 #include <stddef.h>
 #include <stdbool.h>
+#include <stdio.h>
 #include "peripheral/mmu/plib_mmu.h"
 #include "peripheral/clk/plib_clk.h"
 #include "peripheral/pio/plib_pio.h"
 #include "peripheral/aic/plib_aic.h"
+#include "peripheral/dbgu/plib_dbgu.h"
 #include "gfx/driver/controller/xlcdc/bridge/dsi/plib_dsi.h"
 #include "bsp/bsp.h"
 #include "peripheral/flexcom/twi/master/plib_flexcom6_twi_master.h"
