@@ -63,15 +63,15 @@
 
 /* Configuration Macros */
 /* LCD Parameters */
-#define LCD_DCLK_KHZ      33333
-#define LCD_WIDTH         800
-#define LCD_HEIGHT        480
-#define LCD_TIMING_VFP    22
-#define LCD_TIMING_VBP    13
-#define LCD_TIMING_VPW    10
-#define LCD_TIMING_HBP    23
-#define LCD_TIMING_HPW    23
-#define LCD_TIMING_HFP    185
+#define LCD_DCLK_KHZ      66666
+#define LCD_WIDTH         480
+#define LCD_HEIGHT        1920
+#define LCD_TIMING_VFP    30
+#define LCD_TIMING_VBP    22
+#define LCD_TIMING_VPW    22
+#define LCD_TIMING_HBP    40
+#define LCD_TIMING_HPW    30
+#define LCD_TIMING_HFP    70
 
 /* D-PHY Test Interface Codes */
 #define DPHY_CODE_HSBRC     0x44
@@ -172,7 +172,7 @@ void DSI_Initialize(void)
     while((DSI_REGS->DSI_DPHY_STATUS & DSI_DPHY_STATUS_PHY_LOCK_Msk) == 0);
 
     /* Set number of D-PHY active lanes and stop wait time */
-    DSI_REGS->DSI_DPHY_IF_CFG = DSI_DPHY_IF_CFG_N_LANES(1 - 1) |
+    DSI_REGS->DSI_DPHY_IF_CFG = DSI_DPHY_IF_CFG_N_LANES(4 - 1) |
                                 DSI_DPHY_IF_CFG_PHY_STOP_WAIT_TIME(0);
 
     /* Setup Lane Timings */

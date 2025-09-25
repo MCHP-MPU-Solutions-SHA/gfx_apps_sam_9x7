@@ -59,8 +59,8 @@
 /* Driver Settings */
 #define XLCDC_TOT_LAYERS        1
 #define XLCDC_BUF_PER_LAYER     1
-#define XLCDC_HOR_RES           800
-#define XLCDC_VER_RES           480
+#define XLCDC_HOR_RES           480
+#define XLCDC_VER_RES           1920
 
 /* Local Data */
 /* Driver */

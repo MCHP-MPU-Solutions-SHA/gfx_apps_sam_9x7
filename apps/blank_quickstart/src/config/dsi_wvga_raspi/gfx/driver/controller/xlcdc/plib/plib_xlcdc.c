@@ -105,6 +105,16 @@
 #define LCDC_HEOCFG12_SFACTC_Msk              (_UINT32_(0x7) << LCDC_HEOCFG12_SFACTC_Pos)
 #define LCDC_HEOCFG12_SFACTC(value)           (LCDC_HEOCFG12_SFACTC_Msk & (_UINT32_(value) << LCDC_HEOCFG12_SFACTC_Pos))
 
+#define LCD_DCLK_KHZ      66666
+#define LCD_WIDTH         480
+#define LCD_HEIGHT        1920
+#define LCD_TIMING_VFP    30
+#define LCD_TIMING_VBP    22
+#define LCD_TIMING_VPW    22
+#define LCD_TIMING_HBP    40
+#define LCD_TIMING_HPW    30
+#define LCD_TIMING_HFP    70
+
 void XLCDC_EnableClocks(void)
 {
     /* Enable Peripheral Clock and GLCK */
@@ -112,7 +122,7 @@ void XLCDC_EnableClocks(void)
                         PMC_PCR_PID(ID_XLCDC) |
                         PMC_PCR_EN(1) |
                         PMC_PCR_GCLKEN(1) |
-                        PMC_PCR_GCLKDIV(8 - 1) |
+                        PMC_PCR_GCLKDIV(4 - 1) |
                         PMC_PCR_GCLKCSS(PMC_PCR_GCLKCSS_MCK_Val);
 
     /* Setup XLCDC Clock  */
@@ -132,23 +142,23 @@ void XLCDC_EnableClocks(void)
 void XLCDC_SetupTimingEngine(void)
 {
     /* Configure Horizontal and Vertical Pulse Widths */
-    XLCDC_REGS->LCDC_LCDCFG1 = LCDC_LCDCFG1_VSPW(10 - 1) |
-                               LCDC_LCDCFG1_HSPW(23 - 1);
+    XLCDC_REGS->LCDC_LCDCFG1 = LCDC_LCDCFG1_VSPW(LCD_TIMING_VPW - 1) |
+                               LCDC_LCDCFG1_HSPW(LCD_TIMING_HPW - 1);
     WAIT_LCDSR_EQ(LCDC_LCDSR_SIPSTS_Msk);
 
     /* Configure Vertical Porch Widths */
-    XLCDC_REGS->LCDC_LCDCFG2 = LCDC_LCDCFG2_VBPW(13 - 1) |
-                               LCDC_LCDCFG2_VFPW(22 - 1);
+    XLCDC_REGS->LCDC_LCDCFG2 = LCDC_LCDCFG2_VBPW(LCD_TIMING_VBP - 1) |
+                               LCDC_LCDCFG2_VFPW(LCD_TIMING_VFP - 1);
     WAIT_LCDSR_EQ(LCDC_LCDSR_SIPSTS_Msk);
 
     /* Configure Horizontal Porch Widths */
-    XLCDC_REGS->LCDC_LCDCFG3 = LCDC_LCDCFG3_HBPW(23 - 1) |
-                               LCDC_LCDCFG3_HFPW(185 - 1);
+    XLCDC_REGS->LCDC_LCDCFG3 = LCDC_LCDCFG3_HBPW(LCD_TIMING_HBP - 1) |
+                               LCDC_LCDCFG3_HFPW(LCD_TIMING_HFP - 1);
     WAIT_LCDSR_EQ(LCDC_LCDSR_SIPSTS_Msk);
 
     /* Configure Horizontal and Vertical Resolution */
-    XLCDC_REGS->LCDC_LCDCFG4 = LCDC_LCDCFG4_RPF(480 - 1) |
-                               LCDC_LCDCFG4_PPL(800 - 1);
+    XLCDC_REGS->LCDC_LCDCFG4 = LCDC_LCDCFG4_RPF(LCD_HEIGHT - 1) |
+                               LCDC_LCDCFG4_PPL(LCD_WIDTH - 1);
     WAIT_LCDSR_EQ(LCDC_LCDSR_SIPSTS_Msk);
 
     /* Configure Signals and Misc. settings */
