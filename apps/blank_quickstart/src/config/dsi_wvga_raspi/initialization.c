@@ -297,6 +297,7 @@ void SYS_Initialize ( void* data )
     DBGU_Initialize();
 
     DSI_Initialize();
+    DSI_VideoMode();
 
 	BSP_Initialize();
     FLEXCOM6_TWI_Initialize();

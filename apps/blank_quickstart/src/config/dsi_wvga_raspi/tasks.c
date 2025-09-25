@@ -86,7 +86,7 @@ void SYS_Tasks ( void )
     SYS_INP_Tasks();
 
 
-    DISP_RPi_Update();
+    //DISP_RPi_Update();
 
 
 
